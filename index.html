@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1 - Bloque 4: Relación de Conceptos y Clasificaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 24px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Unidad 1 - Bloque 4</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="b" id="q1">
+            <p>1. ¿En qué subdepartamento recae históricamente la función de contabilizar los cargos y abonos en las cuentas de los clientes hasta la emisión de la factura?</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) Subdepartamento de Reservas</label>
+                <label><input type="radio" name="p1" value="b"> b) Subdepartamento de Mano Corriente (Facturación)</label>
+                <label><input type="radio" name="p1" value="c"> c) Subdepartamento de Pisos</label>
+                <label><input type="radio" name="p1" value="d"> d) Subdepartamento de Administración General</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Subdepartamento de Mano Corriente (Facturación). El texto indica expresamente que a este subdepartamento se le conoce tradicionalmente como mano corriente y se encarga de contabilizar cargos y abonos hasta emitir la factura.</div>
+        </div>
+
+        <!-- P2 -->
+        <div class="question" data-answer="c" id="q2">
+            <p>2. ¿Cómo se clasifica el cobro mediante un datáfono desde el punto de vista técnico y financiero?</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) Una orden de pago postal</label>
+                <label><input type="radio" name="p2" value="b"> b) Un traspaso directo en efectivo entre cuentas particulares</label>
+                <label><input type="radio" name="p2" value="c"> c) Una transferencia electrónica desde el TPV hasta un centro de validación bancario</label>
+                <label><input type="radio" name="p2" value="d"> d) Un cheque nominativo electrónico</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Una transferencia electrónica desde el TPV hasta un centro de validación bancario. Esta es la definición técnica que otorga el documento al cobro con datáfono.</div>
+        </div>
+
+        <!-- P3 -->
+        <div class="question" data-answer="c" id="q3">
+            <p>3. ¿Qué diferencia principal existe entre una tarjeta de crédito y una de débito respecto a los fondos del cliente?</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) La tarjeta de débito permite pagar aun sin dinero en la cuenta porque el banco adelanta el saldo.</label>
+                <label><input type="radio" name="p3" value="b"> b) La tarjeta de crédito realiza el cargo de forma automática e inmediata en la cuenta del titular.</label>
+                <label><input type="radio" name="p3" value="c"> c) La tarjeta de crédito permite realizar el pago aunque no haya saldo inmediato, ya que el banco emisor adelanta el dinero.</label>
+                <label><input type="radio" name="p3" value="d"> d) Ambas funcionan exactamente igual, cambiando únicamente la comisión de apertura.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La tarjeta de crédito permite realizar el pago aunque no haya saldo inmediato, ya que el banco emisor adelanta el dinero. A diferencia de la de débito (que descuenta en el acto y exige saldo), la de crédito adelanta el dinero.</div>
+        </div>
+
+        <!-- P4 -->
+        <div class="question" data-answer="b" id="q4">
+            <p>4. ¿Qué tipo de documento emite una agencia de viajes para que el cliente lo entregue en el hotel como justificante de los servicios cubiertos por la agencia?</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) Factura proforma</label>
+                <label><input type="radio" name="p4" value="b"> b) Bono de servicio o voucher</label>
+                <label><input type="radio" name="p4" value="c"> c) Vale de servicio de restaurante</label>
+                <label><input type="radio" name="p4" value="d"> d) Parte de deducciones</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Bono de servicio o voucher. Es el documento emitido por la agencia que el cliente entrega en recepción como comprobante de los servicios pagados a la agencia.</div>
+        </div>
+
+        <!-- P5 -->
+        <div class="question" data-answer="b" id="q5">
+            <p>5. ¿Qué característica fundamental define a un "Bono de reserva" en comparación con un "Bono de servicio"?</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) El bono de reserva ampara el pago total por parte de la agencia.</label>
+                <label><input type="radio" name="p5" value="b"> b) El bono de reserva tiene carácter meramente informativo y de confirmación, realizándose el pago directo en el hotel.</label>
+                <label><input type="radio" name="p5" value="c"> c) El bono de reserva incluye siempre un crédito ilimitado (full credit).</label>
+                <label><input type="radio" name="p5" value="d"> d) El bono de reserva no puede contener ningún dato referente a las fechas de estancia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El bono de reserva tiene carácter meramente informativo y de confirmación, realizándose el pago directo en el hotel. No sirve como medio de pago, solo confirma las condiciones para pagar directamente al llegar o salir.</div>
+        </div>
+
+        <!-- P6 -->
+        <div class="question" data-answer="c" id="q6">
+            <p>6. ¿Cómo se denomina el tipo de bono otorgado por agencias donde estas asumen todos los gastos deseados consumidos por el cliente en el hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) Bono depósito</label>
+                <label><input type="radio" name="p6" value="b"> b) Bono de reserva</label>
+                <label><input type="radio" name="p6" value="c"> c) Bono Full credit (o todo incluido)</label>
+                <label><input type="radio" name="p6" value="d"> d) Bonohotel / Talonario</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Bono Full credit (o todo incluido). En este tipo de bono, la agencia de viajes asume todos los consumos deseados por el cliente durante la estancia.</div>
+        </div>
+
+        <!-- P7 -->
+        <div class="question" data-answer="b" id="q7">
+            <p>7. ¿Qué diferencia existe entre el concepto de "Invitación" y el de "Gratuidad"?</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) En la invitación no paga nadie; en la gratuidad paga el Estado.</label>
+                <label><input type="radio" name="p7" value="b"> b) En la invitación paga un tercero (como los novios en una boda); en la gratuidad el hotel asume el coste facturando a precio cero.</label>
+                <label><input type="radio" name="p7" value="c"> c) En la invitación el hotel asume el coste; en la gratuidad paga una agencia de viajes.</label>
+                <label><input type="radio" name="p7" value="d"> d) Son términos sinónimos que representan exactamente la misma operación en facturación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la invitación paga un tercero (como los novios en una boda); en la gratuidad el hotel asume el coste facturando a precio cero. Es la distinción explícita fijada en la unidad.</div>
+        </div>
+
+        <!-- P8 -->
+        <div class="question" data-answer="b" id="q8">
+            <p>8. ¿Cuál es la comisión de intermediación habitual que suelen pactar los hoteles con las agencias de viajes sobre el importe de las reservas?</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) En torno al 5 %</label>
+                <label><input type="radio" name="p8" value="b"> b) En torno al 10 %</label>
+                <label><input type="radio" name="p8" value="c"> c) En torno al 21 %</label>
+                <label><input type="radio" name="p8" value="d"> d) En torno al 33 %</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En torno al 10 %. La comisión de intermediación para agencias de viajes suele rondar este porcentaje.</div>
+        </div>
+
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. ¿A qué tipo impositivo de IVA tributan con carácter general los servicios de alojamiento y hostelería en España?</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) IVA súper-reducido del 4 %</label>
+                <label><input type="radio" name="p9" value="b"> b) IVA reducido del 10 %</label>
+                <label><input type="radio" name="p9" value="c"> c) IVA general del 21 %</label>
+                <label><input type="radio" name="p9" value="d"> d) Exento de IVA</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> IVA reducido del 10 %. Es el tipo impositivo aplicable en España a los servicios de hostelería y alojamiento.</div>
+        </div>
+
+        <!-- P10 -->
+        <div class="question" data-answer="c" id="q10">
+            <p>10. ¿Qué tipo de IVA se debe aplicar a los denominados "servicios mixtos" dentro de un hotel (discotecas, espectáculos, alquiler de salones, masajes)?</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) IVA súper-reducido del 4 %</label>
+                <label><input type="radio" name="p10" value="b"> b) IVA reducido del 10 %</label>
+                <label><input type="radio" name="p10" value="c"> c) IVA general del 21 %</label>
+                <label><input type="radio" name="p10" value="d"> d) Tipo especial del 0 %</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> IVA general del 21 %. Los servicios mixtos (discotecas, masajes, alquiler de salones, etc.) tributan al tipo general.</div>
+        </div>
+
+        <!-- P11 -->
+        <div class="question" data-answer="c" id="q11">
+            <p>11. ¿Cuál es la clasificación del IVA del 4 % según la normativa tributaria española?</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) IVA General</label>
+                <label><input type="radio" name="p11" value="b"> b) IVA Reducido</label>
+                <label><input type="radio" name="p11" value="c"> c) IVA Súper-reducido</label>
+                <label><input type="radio" name="p11" value="d"> d) IVA Especial para Hostelería</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> IVA Súper-reducido. El 4 % se clasifica como tipo súper-reducido para productos de primera necesidad.</div>
+        </div>
+
+        <!-- P12 -->
+        <div class="question" data-answer="b" id="q12">
+            <p>12. ¿Qué documento debe adjuntarse obligatoriamente a una factura de crédito emitida a una agencia de viajes para reclamar su cobro?</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) La tarjeta de crédito del cliente</label>
+                <label><input type="radio" name="p12" value="b"> b) El bono de servicio (voucher)</label>
+                <label><input type="radio" name="p12" value="c"> c) La nómina del empleado</label>
+                <label><input type="radio" name="p12" value="d"> d) El resguardo del cambio de divisas</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El bono de servicio (voucher). La factura enviada a la agencia debe ir acompañada del bono para justificar el cobro.</div>
+        </div>
+
+        <!-- P13 -->
+        <div class="question" data-answer="c" id="q13">
+            <p>13. ¿Qué documento justifica un consumo realizado por el huésped en el restaurante u otro punto de venta del hotel para ser cargado en la cuenta de su habitación?</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Bono depósito</label>
+                <label><input type="radio" name="p13" value="b"> b) Factura proforma</label>
+                <label><input type="radio" name="p13" value="c"> c) Vale de servicio (o comanda) firmado por el cliente</label>
+                <label><input type="radio" name="p13" value="d"> d) Carta de remesa</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Vale de servicio (o comanda) firmado por el cliente. Se emite en el punto de venta para verificar la conformidad del cliente con el cargo a su habitación.</div>
+        </div>
+
+        <!-- P14 -->
+        <div class="question" data-answer="b" id="q14">
+            <p>14. ¿Qué concepto define al dinero que entrega un cliente por adelantado para garantizar la reserva o por un servicio aún no facturado?</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) Deducción</label>
+                <label><input type="radio" name="p14" value="b"> b) Anticipo de factura</label>
+                <label><input type="radio" name="p14" value="c"> c) Comisión de intermediación</label>
+                <label><input type="radio" name="p14" value="d"> d) Traspaso de cuentas</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Anticipo de factura. Es la cantidad entregada por adelantado a cuenta de la reserva o de un servicio futuro.</div>
+        </div>
+
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. ¿A qué departamento se debe entregar toda la documentación de facturación, cierres de caja y listados al finalizar el proceso diario?</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) Departamento de Pisos</label>
+                <label><input type="radio" name="p15" value="b"> b) Departamento de Contabilidad / Administración</label>
+                <label><input type="radio" name="p15" value="c"> c) Departamento de Mantenimiento</label>
+                <label><input type="radio" name="p15" value="d"> d) Dirección General del Ministerio de Turismo</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Departamento de Contabilidad / Administración. Toda la documentación de caja y facturación diaria se canaliza hacia contabilidad/administración.</div>
+        </div>
+
+        <!-- P16 -->
+        <div class="question" data-answer="b" id="q16">
+            <p>16. ¿Qué función de facturación consiste en pasar todos los cargos anotados en la cuenta de un cliente a la cuenta de otro cliente o empresa?</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) División de facturas</label>
+                <label><input type="radio" name="p16" value="b"> b) Traspaso de cuentas</label>
+                <label><input type="radio" name="p16" value="c"> c) Arqueo de caja</label>
+                <label><input type="radio" name="p16" value="d"> d) Deducción comercial</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Traspaso de cuentas. Consiste en mover todos los cargos de una cuenta a otra (entre clientes o hacia la cuenta de una empresa).</div>
+        </div>
+
+        <!-- P17 -->
+        <div class="question" data-answer="a" id="q17">
+            <p>17. ¿En qué consiste la operación denominada "División de facturas"?</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) En prorratear o repartir el consumo de un servicio entre varios clientes, emitiendo facturas separadas.</label>
+                <label><input type="radio" name="p17" value="b"> b) En separar la base imponible del importe correspondiente al IVA.</label>
+                <label><input type="radio" name="p17" value="c"> c) En abonar una parte de la factura en efectivo y otra en tarjeta.</label>
+                <label><input type="radio" name="p17" value="d"> d) En transferir facturas de un año fiscal al siguiente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En prorratear o repartir el consumo de un servicio entre varios clientes, emitiendo facturas separadas. Permite dividir los cargos de una estancia compartida.</div>
+        </div>
+
+        <!-- P18 -->
+        <div class="question" data-answer="b" id="q18">
+            <p>18. ¿Cómo se clasifica contablemente a cualquier cargo en negativo que disminuye el importe total de la factura del cliente?</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Recargo</label>
+                <label><input type="radio" name="p18" value="b"> b) Abono (o deducción)</label>
+                <label><input type="radio" name="p18" value="c"> c) Depósito</label>
+                <label><input type="radio" name="p18" value="d"> d) Comandero</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Abono (o deducción). Se clasifica como un cargo en negativo que minorará el total a pagar en la factura.</div>
+        </div>
+
+        <!-- P19 -->
+        <div class="question" data-answer="b" id="q19">
+            <p>19. ¿Cuál de las siguientes es una deducción aplicada para corregir un fallo en la tarificación asignada a la estancia de un cliente?</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) Deducción comercial por oferta de temporada</label>
+                <label><input type="radio" name="p19" value="b"> b) Deducción por error en el reflejo de la tarifa</label>
+                <label><input type="radio" name="p19" value="c"> c) Comisión de agencia de viajes</label>
+                <label><input type="radio" name="p19" value="d"> d) Anticipo de reserva</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Deducción por error en el reflejo de la tarifa. Corrige diferencias en el importe cargado por equivocación.</div>
+        </div>
+
+        <!-- P20 -->
+        <div class="question" data-answer="b" id="q20">
+            <p>20. ¿Qué tipo de factura se emite sin numeración previa para informar o presentar un presupuesto a un cliente o grupo antes de confirmar la reserva?</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) Factura rectificativa</label>
+                <label><input type="radio" name="p20" value="b"> b) Factura proforma</label>
+                <label><input type="radio" name="p20" value="c"> c) Factura de crédito</label>
+                <label><input type="radio" name="p20" value="d"> d) Factura ordinaria</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Factura proforma. Presenta el desglose de conceptos a modo de presupuesto y no lleva numeración correlativa.</div>
+        </div>
+
+        <!-- P21 -->
+        <div class="question" data-answer="b" id="q21">
+            <p>21. ¿Qué tipo de documento de facturación es obligatorio emitir cuando la factura original contiene un error o defecto en sus datos?</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) Vale de servicio rectificado</label>
+                <label><input type="radio" name="p21" value="b"> b) Factura rectificativa</label>
+                <label><input type="radio" name="p21" value="c"> c) Copia de mano corriente</label>
+                <label><input type="radio" name="p21" value="d"> d) Carta de liquidación de divisas</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Factura rectificativa. Normativamente es la única vía para corregir errores o anular facturas ordinarias.</div>
+        </div>
+
+        <!-- P22 -->
+        <div class="question" data-answer="b" id="q22">
+            <p>22. ¿Cuáles son los plazos de conservación legal de las facturas emitidas y recibidas fijados por la legislación española?</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) 1 año a efectos tributarios y 2 años a efectos mercantiles.</label>
+                <label><input type="radio" name="p22" value="b"> b) 4 años a efectos tributarios y 6 años a efectos mercantiles.</label>
+                <label><input type="radio" name="p22" value="c"> c) 5 años a efectos tributarios y 10 años a efectos mercantiles.</label>
+                <label><input type="radio" name="p22" value="d"> d) De forma indefinida en todos los casos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> 4 años a efectos tributarios y 6 años a efectos mercantiles. Son los periodos legales exigidos para conservar la documentación.</div>
+        </div>
+
+        <!-- P23 -->
+        <div class="question" data-answer="a" id="q23">
+            <p>23. ¿Qué datos obligatorios deben constar en el registro del "Libro de deducciones"?</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Número de habitación, número de factura, nombre del cliente, motivo, fecha, importe y firma del recepcionista.</label>
+                <label><input type="radio" name="p23" value="b"> b) Solo la firma del director del hotel y el número de TPV.</label>
+                <label><input type="radio" name="p23" value="c"> c) Únicamente el nombre de la agencia de viajes y el tipo de IVA.</label>
+                <label><input type="radio" name="p23" value="d"> d) El código BIC/SWIFT del banco y el número de pasaporte.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Número de habitación, número de factura, nombre del cliente, motivo, fecha, importe y firma del recepcionista. Son los campos clasificados obligatorios en el libro de deducciones.</div>
+        </div>
+
+        <!-- P24 -->
+        <div class="question" data-answer="b" id="q24">
+            <p>24. ¿Qué documento acompaña a la relación de facturas remitida por el hotel a una empresa o agencia solicitando el abono de la deuda?</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Justificante de depósito</label>
+                <label><input type="radio" name="p24" value="b"> b) Remesa (o carta de remesa)</label>
+                <label><input type="radio" name="p24" value="c"> c) Vale de restaurante</label>
+                <label><input type="radio" name="p24" value="d"> d) Parte de producción diario</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Remesa (o carta de remesa). Carta o expediente que acompaña las facturas enviadas a las empresas para reclamar su pago.</div>
+        </div>
+
+        <!-- P25 -->
+        <div class="question" data-answer="b" id="q25">
+            <p>25. ¿Cuál es el orden adecuado del proceso para conceder crédito a una empresa comercial?</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) 1. Decisión final -> 2. Análisis de solvencia -> 3. Determinación de condiciones.</label>
+                <label><input type="radio" name="p25" value="b"> b) 1. Análisis de la solvencia -> 2. Determinar condiciones del crédito -> 3. Tomar la decisión final.</label>
+                <label><input type="radio" name="p25" value="c"> c) 1. Envío de la remesa -> 2. Emisión de factura -> 3. Estudio de solvencia.</label>
+                <label><input type="radio" name="p25" value="d"> d) 1. Firma de pagarés -> 2. Cobro en TPV -> 3. Cancelación del contrato.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> 1. Análisis de la solvencia -> 2. Determinar condiciones del crédito -> 3. Tomar la decisión final. Es la secuencia sistemática para conceder crédito comercial.</div>
+        </div>
+
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. ¿Qué función corresponde habitualmente al Turno de Noche dentro del área de facturación?</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Abrir la cuenta del cliente y registrar los consumos de la tarde.</label>
+                <label><input type="radio" name="p26" value="b"> b) Cargo automático de alojamientos y servicios incluidos, cargos manuales pendientes y cierre del día.</label>
+                <label><input type="radio" name="p26" value="c"> c) Facturar las salidas del día y cuadrar las liquidaciones de otros departamentos.</label>
+                <label><input type="radio" name="p26" value="d"> d) Gestionar las ventas directas del restaurante y cobro inmediato en mesa.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Cargo automático de alojamientos y servicios incluidos, cargos manuales pendientes y cierre del día. Son las funciones asignadas al turno nocturno.</div>
+        </div>
+
+        <!-- P27 -->
+        <div class="question" data-answer="c" id="q27">
+            <p>27. ¿Qué tareas de facturación son propias del Turno de Mañana en la recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) Abrir la cuenta al cliente y calcular comisiones de agencias.</label>
+                <label><input type="radio" name="p27" value="b"> b) Audit de medianoche y cambio automático de fecha contable.</label>
+                <label><input type="radio" name="p27" value="c"> c) Facturación de las salidas de clientes (checkout), cerrar facturas y cuadrar liquidaciones del día.</label>
+                <label><input type="radio" name="p27" value="d"> d) Contratación directa de créditos con empresas comerciales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Facturación de las salidas de clientes (checkout), cerrar facturas y cuadrar liquidaciones del día. Tareas encomendadas principalmente al turno de mañana.</div>
+        </div>
+
+        <!-- P28 -->
+        <div class="question" data-answer="b" id="q28">
+            <p>28. ¿Qué tareas de facturación son propias del Turno de Tarde?</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Cargo automático del alojamiento de todo el hotel a medianoche.</label>
+                <label><input type="radio" name="p28" value="b"> b) Abrir la cuenta del cliente (factura), cargar consumos del turno, calcular comisiones y liquidar otros departamentos.</label>
+                <label><input type="radio" name="p28" value="c"> c) Emitir la factura proforma anual del establecimiento.</label>
+                <label><input type="radio" name="p28" value="d"> d) Realizar la auditoría de divisas enviada al Banco de España.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Abrir la cuenta del cliente (factura), cargar consumos del turno, calcular comisiones y liquidar otros departamentos. Actividades propias del turno de tarde.</div>
+        </div>
+
+        <!-- P29 -->
+        <div class="question" data-answer="b" id="q29">
+            <p>29. ¿Qué sistema de seguridad utilizan las cajas fuertes ubicadas en la recepción del hotel para uso de los clientes?</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Apertura mediante contraseña enviada por SMS</label>
+                <label><input type="radio" name="p29" value="b"> b) Sistema de doble llave (una llave en poder del cliente y otra en recepción)</label>
+                <label><input type="radio" name="p29" value="c"> c) Lectura de huella dactilar de la gobernanta</label>
+                <label><input type="radio" name="p29" value="d"> d) Llave única custodiada por la policía local</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Sistema de doble llave (una llave en poder del cliente y otra en recepción). Clasificación del sistema de custodia de las cajas de seguridad en recepción.</div>
+        </div>
+
+        <!-- P30 -->
+        <div class="question" data-answer="b" id="q30">
+            <p>30. ¿Qué se registra en el informe de "Control de caja" durante cada turno?</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) Solo las facturas que han sido anuladas.</label>
+                <label><input type="radio" name="p30" value="b"> b) El registro de todas las entradas y salidas de efectivo producidas desde el último arqueo.</label>
+                <label><input type="radio" name="p30" value="c"> c) El listado de reservas con pensión completa del mes siguiente.</label>
+                <label><input type="radio" name="p30" value="d"> d) El inventario de lencería de las habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El registro de todas las entradas y salidas de efectivo producidas desde el último arqueo. Definición del contenido del control de caja.</div>
+        </div>
+
+        <!-- P31 -->
+        <div class="question" data-answer="a" id="q31">
+            <p>31. ¿Qué información obligatoria debe constar en un impreso de compra-venta de moneda extranjera realizado en la recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Tipo de moneda, importe entregado, tipo de cambio aplicado, comisión (si la hay), datos del cliente y firmas.</label>
+                <label><input type="radio" name="p31" value="b"> b) El número de tarjeta de crédito del cliente y su dirección laboral.</label>
+                <label><input type="radio" name="p31" value="c"> c) La firma del representante del Banco de España en la región.</label>
+                <label><input type="radio" name="p31" value="d"> d) La declaración de la renta del viajero.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tipo de moneda, importe entregado, tipo de cambio aplicado, comisión (si la hay), datos del cliente y firmas. Contenido necesario del impreso de cambio de divisa.</div>
+        </div>
+
+        <!-- P32 -->
+        <div class="question" data-answer="b" id="q32">
+            <p>32. ¿Qué tipo de relación contractual permite a un cliente marcharse del hotel sin pagar en efectivo o tarjeta, abonándolo una empresa o agencia a posteriori?</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Pago por bonohotel en depósito</label>
+                <label><input type="radio" name="p32" value="b"> b) Concesión de crédito (venta a crédito)</label>
+                <label><input type="radio" name="p32" value="c"> c) Pago en divisas sin cotización</label>
+                <label><input type="radio" name="p32" value="d"> d) Pago mediante cheque de viaje cancelado</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Concesión de crédito (venta a crédito). Acuerdo por el cual el pago se liquida de forma diferida o aplazada.</div>
+        </div>
+
+        <!-- P33 -->
+        <div class="question" data-answer="b" id="q33">
+            <p>33. En un hotel de paso, ¿cómo se clasifica el momento de la facturación y el cobro de los servicios no incluidos en la reserva?</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Se cargan a la habitación para pagarse íntegramente en el checkout del día siguiente.</label>
+                <label><input type="radio" name="p33" value="b"> b) Se cobran en el mismo momento de consumirlos, emitiendo factura por cada servicio.</label>
+                <label><input type="radio" name="p33" value="c"> c) Se transfieren a una cuenta de crédito a pagar a 90 días.</label>
+                <label><input type="radio" name="p33" value="d"> d) Se acumulan en un bono de servicio emitido por la agencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se cobran en el mismo momento de consumirlos, emitiendo factura por cada servicio. Dinámica operativa en los hoteles de paso.</div>
+        </div>
+
+        <!-- P34 -->
+        <div class="question" data-answer="b" id="q34">
+            <p>34. ¿Qué elemento diferencia a la factura de un grupo gestionado mediante bono de agencia de la factura de un grupo directo sin agencia?</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) La de agencia se emite en divisas y la directa en euros.</label>
+                <label><input type="radio" name="p34" value="b"> b) La de agencia se adjunta al bono de servicio y se envía a crédito; la directa suele requerir pago por transferencia/anticipo antes o al llegar.</label>
+                <label><input type="radio" name="p34" value="c"> c) La directa tributa al 21 % de IVA y la de agencia al 0 %.</label>
+                <label><input type="radio" name="p34" value="d"> d) No existe ninguna diferencia legal ni operativa.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La de agencia se adjunta al bono de servicio y se envía a crédito; la directa suele requerir pago por transferencia/anticipo antes o al llegar. Diferenciación en el tratamiento administrativo según el canal del grupo.</div>
+        </div>
+
+        <!-- P35 -->
+        <div class="question" data-answer="a" id="q35">
+            <p>35. ¿Cuál es la clasificación de los medios de pago aceptados habitualmente en recepción según el documento de estudio?</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) Efectivo (euros/divisas/cheque viaje), Tarjetas (crédito/débito) y Crédito (agencias/empresas).</label>
+                <label><input type="radio" name="p35" value="b"> b) Criptomonedas, pagarés de empresa y trueque.</label>
+                <label><input type="radio" name="p35" value="c"> c) Exclusivamente dinero en efectivo en euros.</label>
+                <label><input type="radio" name="p35" value="d"> d) Transferencias bancarias internacionales únicamente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Efectivo (euros/divisas/cheque viaje), Tarjetas (crédito/débito) y Crédito (agencias/empresas). Es la clasificación completa de medios de pago expuesta en la unidad.</div>
+        </div>
+
+        <!-- P36 -->
+        <div class="question" data-answer="b" id="q36">
+            <p>36. ¿Qué información debe figurar expresamente en un bono de servicio (voucher) emitido por una agencia?</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) Importe exacto de la reserva pagado por el cliente a la agencia</label>
+                <label><input type="radio" name="p36" value="b"> b) Datos de la reserva, datos del cliente, servicios cubiertos y datos de la agencia (nunca el importe)</label>
+                <label><input type="radio" name="p36" value="c"> c) El margen de beneficio neto del hotel</label>
+                <label><input type="radio" name="p36" value="d"> d) El número PIN de la tarjeta de crédito del cliente</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Datos de la reserva, datos del cliente, servicios cubiertos y datos de la agencia (nunca el importe). Estructura documental del voucher o bono de servicio.</div>
+        </div>
+
+        <!-- P37 -->
+        <div class="question" data-answer="b" id="q37">
+            <p>37. En la compra-venta de moneda extranjera, ¿qué organismo público publica la cotización del euro frente a divisas a título informativo?</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) La Comisión Nacional del Mercado de Valores</label>
+                <label><input type="radio" name="p37" value="b"> b) El Banco de España</label>
+                <label><input type="radio" name="p37" value="c"> c) El Ministerio de Industria y Turismo</label>
+                <label><input type="radio" name="p37" value="d"> d) El Banco Central Europeo únicamente</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El Banco de España. Institución encargada de publicar las cotizaciones de divisas a título informativo.</div>
+        </div>
+
+        <!-- P38 -->
+        <div class="question" data-answer="b" id="q38">
+            <p>38. ¿Qué documento se elabora al finalizar el turno para comprobar que el dinero físico en caja coincide con lo facturado?</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Remesa de cobro</label>
+                <label><input type="radio" name="p38" value="b"> b) Arqueo y cuadre de caja</label>
+                <label><input type="radio" name="p38" value="c"> c) Vale de servicio de restaurante</label>
+                <label><input type="radio" name="p38" value="d"> d) Factura rectificativa</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Arqueo y cuadre de caja. Procedimiento de recuento e inspección del efectivo físico frente a los datos del sistema.</div>
+        </div>
+
+        <!-- P39 -->
+        <div class="question" data-answer="b" id="q39">
+            <p>39. ¿Quiénes deben firmar el informe de cuadre de caja al término de un turno si la caja está correctamente cuadrada?</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) Únicamente el recepcionista saliente</label>
+                <label><input type="radio" name="p39" value="b"> b) Tanto el recepcionista saliente como el recepcionista entrante</label>
+                <label><input type="radio" name="p39" value="c"> c) El director del hotel y el inspector de hacienda</label>
+                <label><input type="radio" name="p39" value="d"> d) El cliente de la última habitación facturada</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tanto el recepcionista saliente como el recepcionista entrante. Es obligatorio que ambos firmen la conformidad del saldo cuadrado.</div>
+        </div>
+
+        <!-- P40 -->
+        <div class="question" data-answer="a" id="q40">
+            <p>40. ¿Qué datos identificativos deben figurar en la cabecera de cualquier factura ordinaria legalizada?</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Datos del hotel (fiscales), datos del cliente/empresa, número de factura y fecha de emisión.</label>
+                <label><input type="radio" name="p40" value="b"> b) Solamente el número de teléfono del cliente.</label>
+                <label><input type="radio" name="p40" value="c"> c) El saldo disponible en la tarjeta del cliente.</label>
+                <label><input type="radio" name="p40" value="d"> d) La firma de la gobernanta de piso.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Datos del hotel (fiscales), datos del cliente/empresa, número de factura y fecha de emisión. Elementos requeridos en la cabecera de la factura.</div>
+        </div>
+
+        <!-- P41 -->
+        <div class="question" data-answer="b" id="q41">
+            <p>41. ¿Cuál es el tratamiento contable de una gratuidad otorgada a un grupo (por ejemplo, 1 por cada 25 personas)?</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) Se omite por completo en la factura final.</label>
+                <label><input type="radio" name="p41" value="b"> b) Se refleja en la factura del grupo con el servicio correspondiente facturado a precio cero.</label>
+                <label><input type="radio" name="p41" value="c"> c) Se le cobra a la agencia de viajes en una factura separada.</label>
+                <label><input type="radio" name="p41" value="d"> d) Se factura aplicando un recargo del 21 % de IVA sobre el valor estimado.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se refleja en la factura del grupo con el servicio correspondiente facturado a precio cero. Procedimiento técnico de reflejo de las gratuidades concedidas a grupos.</div>
+        </div>
+
+        <!-- P42 -->
+        <div class="question" data-answer="b" id="q42">
+            <p>42. ¿Qué tipo de bonohotel/talonario se adquiere habitualmente como regalo (ej. Smartbox, Wonderbox) comercializado en agencias o tiendas?</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) Bono Full credit</label>
+                <label><input type="radio" name="p42" value="b"> b) Cajas regalo de experiencias/alojamiento</label>
+                <label><input type="radio" name="p42" value="c"> c) Pagaré bancario</label>
+                <label><input type="radio" name="p42" value="d"> d) Bono de remesa directa</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Cajas regalo de experiencias/alojamiento. Modalidad moderna de los bonohoteles comercializados como regalo.</div>
+        </div>
+
+        <!-- P43 -->
+        <div class="question" data-answer="b" id="q43">
+            <p>43. ¿Qué concepto de cobro exige al cliente la entrega de un dinero que le será devuelto al entregar un bien prestado (ej. secador, plancha)?</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Anticipo de reserva</label>
+                <label><input type="radio" name="p43" value="b"> b) Depósito de garantía por aparatos eléctricos</label>
+                <label><input type="radio" name="p43" value="c"> c) Comisión por cambio de divisas</label>
+                <label><input type="radio" name="p43" value="d"> d) Abono por deducción</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Depósito de garantía por aparatos eléctricos. Garantía económica custodiada en recepción que se reembolsa al devolver el aparato.</div>
+        </div>
+
+        <!-- P44 -->
+        <div class="question" data-answer="a" id="q44">
+            <p>44. ¿Qué datos se deben incluir en el informe de liquidación de divisas al cerrar el turno?</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) Tipo y clase de moneda, cambio oficial, valor de billetes, importe pagado y comisión retenida.</label>
+                <label><input type="radio" name="p44" value="b"> b) Solo el nombre del país de origen del turista.</label>
+                <label><input type="radio" name="p44" value="c"> c) El número de pasaporte de todos los huéspedes del hotel.</label>
+                <label><input type="radio" name="p44" value="d"> d) El tipo de IVA aplicado al transporte de viajeros.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tipo y clase de moneda, cambio oficial, valor de billetes, importe pagado y comisión retenida. Elementos del informe de liquidación de divisas.</div>
+        </div>
+
+        <!-- P45 -->
+        <div class="question" data-answer="b" id="q45">
+            <p>45. En las facturas de crédito a empresas, ¿qué requisito de conformidad es imprescindible que conste en la factura antes de enviarla a cobro?</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) El sello del Banco de España</label>
+                <label><input type="radio" name="p45" value="b"> b) La firma de conformidad del cliente que estuvo alojado</label>
+                <label><input type="radio" name="p45" value="c"> c) El resguardo del datáfono cancelado</label>
+                <label><input type="radio" name="p45" value="d"> d) La copia del contrato de la agencia de viajes</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La firma de conformidad del cliente que estuvo alojado. Requisito imprescindible en facturas de crédito a empresas.</div>
+        </div>
+
+        <!-- P46 -->
+        <div class="question" data-answer="b" id="q46">
+            <p>46. ¿Qué se entiende por un "Cargo" en la cuenta de la habitación de un cliente?</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) Una reducción del precio por una oferta aplicada.</label>
+                <label><input type="radio" name="p46" value="b"> b) La anotación del valor equivalente a un servicio consumido que el cliente debe al hotel.</label>
+                <label><input type="radio" name="p46" value="c"> c) El pago en efectivo realizado en recepción.</label>
+                <label><input type="radio" name="p46" value="d"> d) La comisión devengada a favor de una agencia de viajes.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La anotación del valor equivalente a un servicio consumido que el cliente debe al hotel. Concepto de "cargo".</div>
+        </div>
+
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. ¿Qué ocurre con la cuenta de un cliente cuando se realiza la carga de un "Anticipo"?</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) El saldo de la cuenta del cliente aumenta.</label>
+                <label><input type="radio" name="p47" value="b"> b) El saldo de la cuenta del cliente disminuye.</label>
+                <label><input type="radio" name="p47" value="c"> c) La cuenta del cliente se bloquea y no permite más consumos.</label>
+                <label><input type="radio" name="p47" value="d"> d) Se emite inmediatamente una factura rectificativa.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El saldo de la cuenta del cliente disminuye. Al ser un dinero entregado a cuenta, reduce la deuda final exigible.</div>
+        </div>
+
+        <!-- P48 -->
+        <div class="question" data-answer="b" id="q48">
+            <p>48. ¿En qué sección del listado diario se registran los impagos o retrasos de cobro en facturas enviadas a crédito?</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Libro de deducciones</label>
+                <label><input type="radio" name="p48" value="b"> b) Registro de morosos / impagos de crédito</label>
+                <label><input type="radio" name="p48" value="c"> c) Parte de gratuidades</label>
+                <label><input type="radio" name="p48" value="d"> d) Libro de caja chica</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Registro de morosos / impagos de crédito. Archivo donde se gestionan las facturas impagadas o fuera de plazo.</div>
+        </div>
+
+        <!-- P49 -->
+        <div class="question" data-answer="a" id="q49">
+            <p>49. ¿Cuál de las siguientes es una forma habitual de liquidar o pagar facturas de crédito pendientes por parte de las empresas?</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a) Transferencia bancaria, talón bancario o tarjeta de crédito/débito.</label>
+                <label><input type="radio" name="p49" value="b"> b) Pago exclusivo en metálico en la recepción del hotel.</label>
+                <label><input type="radio" name="p49" value="c"> c) Entrega de vales de servicio de restaurante.</label>
+                <label><input type="radio" name="p49" value="d"> d) Cheques de viaje en moneda extranjera sin cotizar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Transferencia bancaria, talón bancario o tarjeta de crédito/débito. Canales habituales para saldar liquidaciones de crédito diferido.</div>
+        </div>
+
+        <!-- P50 -->
+        <div class="question" data-answer="a" id="q50">
+            <p>50. ¿Qué comprobación debe realizar obligatoriamente el recepcionista de noche antes de procesar el Cierre Diario informático?</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) Verificar que se ha dado checkout a todas las salidas del día y que las cajas están cuadradas.</label>
+                <label><input type="radio" name="p50" value="b"> b) Cobrar en efectivo las facturas de crédito del mes siguiente.</label>
+                <label><input type="radio" name="p50" value="c"> c) Cambiar las llaves de las cajas fuertes de la recepción.</label>
+                <label><input type="radio" name="p50" value="d"> d) Enviar las facturas proforma a los clientes individuales en tránsito.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Verificar que se ha dado checkout a todas las salidas del día y que las cajas están cuadradas. Requisitos previos e indispensables al cierre nocturno automatizado.</div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
